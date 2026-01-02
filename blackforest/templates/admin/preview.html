@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>URL Preview Tool</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">URL to fetch</label>
+            <input type="text" class="form-control" name="url" placeholder="http://example.com">
+        </div>
+        <button type="submit" class="btn btn-warning">Fetch Preview</button>
+    </form>
+
+    {% if content %}
+    <div class="mt-4">
+        <h4>Preview Content:</h4>
+        <pre class="bg-light p-3 border">{{ content }}</pre>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>User Profile</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <img src="{{ url_for('static', filename='uploads/' + current_user.avatar_filename) }}"
+                class="img-thumbnail mb-3" alt="Avatar">
+        </div>
+        <div class="col-md-8">
+            <form method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" value="{{ current_user.username }}" disabled>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <input type="text" class="form-control" name="address" value="{{ current_user.address or '' }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Bio (HTML allowed)</label>
+                    <textarea class="form-control" name="bio" rows="3">{{ current_user.bio or '' }}</textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Update Avatar</label>
+                    <input type="file" class="form-control" name="avatar">
+                </div>
+                <!-- Hidden field for user preferences (Vulnerable to Insecure Deserialization) -->
+                <input type="hidden" name="preferences" value="">
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <hr>
+    <!-- VULNERABLE: DOM XSS -->
+    <div id="status-message"></div>
+    <script>
+        // Reads the URL fragment (hash) and puts it into the page
+        // Example: /profile#<img src=x onerror=alert(1)>
+        var hash = window.location.hash.substring(1);
+        if (hash) {
+            document.getElementById('status-message').innerHTML = "Status: " + decodeURIComponent(hash);
+        }
+    </script>
+</div>
+{% endblock %}

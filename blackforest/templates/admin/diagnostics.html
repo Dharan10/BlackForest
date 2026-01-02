@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>System Diagnostics</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Ping Host</label>
+            <input type="text" class="form-control" name="host" placeholder="e.g., google.com">
+        </div>
+        <button type="submit" class="btn btn-danger">Run Ping</button>
+    </form>
+
+    {% if output %}
+    <div class="mt-4">
+        <h4>Output:</h4>
+        <pre class="bg-dark text-white p-3">{{ output }}</pre>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

